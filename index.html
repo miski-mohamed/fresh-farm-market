@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Farm Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green-dark: #1b4d1e;
+    --green-mid: #2e7d32;
+    --green-bright: #43a047;
+    --green-light: #e8f5e9;
+    --accent: #ff7043;
+    --accent-hover: #e64a19;
+    --text: #1a1a1a;
+    --text-muted: #6b7b6c;
+    --white: #ffffff;
+    --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f2faf2;
+    color: var(--text);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-bright) 100%);
+    color: var(--white);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background: var(--green-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+  nav .nav-links { display: flex; gap: 4px; }
+  nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover {
+    color: var(--white);
+    border-bottom-color: var(--accent);
+  }
+  .cart-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 8px 18px !important;
+    border-radius: 50px !important;
+    border-bottom: none !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .cart-btn:hover { background: var(--accent-hover) !important; transform: scale(1.04); }
+  #cart-count {
+    background: var(--white);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 1px 7px;
+    border-radius: 50px;
+    min-width: 22px;
+    text-align: center;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+  /* ── SECTION TITLES ── */
+  section { margin-bottom: 60px; }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--green-bright), transparent);
+    border-radius: 2px;
+  }
+
+  /* ── HOME BANNER ── */
+  .home-banner {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-left: 5px solid var(--green-bright);
+  }
+  .home-banner .icon { font-size: 3rem; }
+  .home-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .home-banner p { color: var(--text-muted); line-height: 1.6; }
+
+  /* ── PRODUCT GRID ── */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.13);
+  }
+  .card-img-wrap {
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+  }
+  .card:hover .card-img-wrap img { transform: scale(1.07); }
+
+  .card-body {
+    padding: 14px 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+  .card .price {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .card .price span {
+    color: var(--green-bright);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* ── ADD TO CART BUTTON ── */
+  .add-btn {
+    margin-top: auto;
+    padding: 9px 14px;
+    border: 2px solid var(--green-bright);
+    background: transparent;
+    color: var(--green-bright);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .add-btn:hover {
+    background: var(--green-bright);
+    color: var(--white);
+  }
+  .add-btn.added {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: var(--white);
+  }
+
+  /* ── BADGE ── */
+  .badge-fresh {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 1;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .contact-card .icon {
+    font-size: 1.8rem;
+    background: var(--green-light);
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .contact-card .info strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-card .info span { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Fresh Farm Market</h1>
+  <p>Farm-Fresh Fruits & Vegetables — Delivered with Care</p>
+</header>
+
+<nav>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <span class="cart-btn">🛒 Cart <span id="cart-count">0</span></span>
+</nav>
+
+<div class="container">
+
+  <!-- HOME -->
+  <section id="home">
+    <h2>Welcome</h2>
+    <div class="home-banner">
+      <div class="icon">🥦</div>
+      <div>
+        <h3>Straight from the Farm to Your Table</h3>
+        <p>We bring you the freshest fruits, vegetables, and herbs — carefully selected, naturally grown, and delivered fresh every day. Quality you can taste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2>Our Products</h2>
+    <div class="products">
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://images-prod.healthline.com/hlcmsresource/images/AN_images/tomatoes-1296x728-feature.jpg" alt="Tomato">
+        </div>
+        <div class="card-body">
+          <h3>Tomato</h3>
+          <p class="price"><span>$2</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Tomato')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2018/08/bananas-1354785_1920.jpg" alt="Banana">
+        </div>
+        <div class="card-body">
+          <h3>Banana</h3>
+          <p class="price"><span>$1.50</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Banana')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYpvXV8yAk_S1ZAWaquCgj-zx-U9wLeFvDDg&s" alt="Carrot">
+        </div>
+        <div class="card-body">
+          <h3>Carrot</h3>
+          <p class="price"><span>$1</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Carrot')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6" alt="Apple">
+        </div>
+        <div class="card-body">
+          <h3>Apple</h3>
+          <p class="price"><span>$3</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Apple')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUbigNJhxWOQXVvAcN15MbkAVAsIfAOYXWLA&s" alt="Liimo Dhanaan">
+        </div>
+        <div class="card-body">
+          <h3>Liimo Dhanaan</h3>
+          <p class="price"><span>$1</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Liimo Dhanaan')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmtk0I_SFFWgqgYfb9Zl8KNA75B9SX9dHJ2g&s" alt="Canbo">
+        </div>
+        <div class="card-body">
+          <h3>Canbo</h3>
+          <p class="price"><span>$3</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Canbo')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc21SdajqSqwpkCbk0_78apD-5oUcf5npgvA&s" alt="Basal">
+        </div>
+        <div class="card-body">
+          <h3>Basal</h3>
+          <p class="price"><span>$1</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Basal')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRStQbOcuOeZEjWrnw-8KR9IVBJxmhvFI4yTA&s" alt="Baradho">
+        </div>
+        <div class="card-body">
+          <h3>Baradho</h3>
+          <p class="price"><span>$1</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Baradho')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlMqslrrJtP9tL432HmwIEH8MRo2jTwEqdd766R6_J9LqiGlTF2UwU-33ozfP5mSSBYFlngEwMSkDYDDoXyN5-pGTJ5DHqtfSI7sf7paQ&s=10" alt="Orange">
+        </div>
+        <div class="card-body">
+          <h3>Orange</h3>
+          <p class="price"><span>$1</span> / 4 xabo</p>
+          <button class="add-btn" onclick="addToCart(this, 'Orange')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-RzjdgmxeJCF__JKiJy4-3wULWMbSbO8g327KpqcaqmZ7sqyVrK2v2bKnJImKIQP7EgrIvtk8aqRspfUCZEkp2MSZ9MhLCvIC-DN0Dqs&s=10" alt="Bambeelmo">
+        </div>
+        <div class="card-body">
+          <h3>Bambeelmo</h3>
+          <p class="price"><span>$1</span> / 4 pc</p>
+          <button class="add-btn" onclick="addToCart(this, 'Bambeelmo')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://adeeg.com/cdn/shop/products/Adeeg-garlic_grande.jpg?v=1599737250" alt="Tuun">
+        </div>
+        <div class="card-body">
+          <h3>Tuun</h3>
+          <p class="price"><span>$2</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Tuun')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI233usSLidp0F53-E_pmm6-tcafpC6D8Ezw&s" alt="Kabsar">
+        </div>
+        <div class="card-body">
+          <h3>Kabsar</h3>
+          <p class="price"><span>$1</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Kabsar')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS1IU9LCwD_cWWAMMjyLVksFJA_odekA9LmA&s" alt="Basbaas">
+        </div>
+        <div class="card-body">
+          <h3>Basbaas</h3>
+          <p class="price"><span>$0.75</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Basbaas')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <span class="badge-fresh">Fresh</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbGGL7yZPmetOvbNMXba0heH_1X6yRaPzfFg&s" alt="Bocor">
+        </div>
+        <div class="card-body">
+          <h3>Bocor</h3>
+          <p class="price"><span>$2</span> / kg</p>
+          <button class="add-btn" onclick="addToCart(this, 'Bocor')">＋ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <div class="info">
+          <strong>Location</strong>
+          <span>Mogadishu, Somalia</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <div class="info">
+          <strong>Phone</strong>
+          <span>+252 617 71 48 80</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📧</div>
+        <div class="info">
+          <strong>Email</strong>
+          <span>freshfarm@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2025 <strong>Fresh Farm Market</strong> · Mogadishu, Somalia · All rights reserved</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Added to cart!</div>
+
+<script>
+  let count = 0;
+  let toastTimer = null;
+
+  function addToCart(btn, name) {
+    count++;
+    document.getElementById('cart-count').textContent = count;
+
+    // Button feedback
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = '＋ Add to Cart';
+      btn.classList.remove('added');
+    }, 1500);
+
+    // Toast
+    const toast = document.getElementById('toast');
+    toast.textContent = `✅ ${name} added to cart!`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+
+</body>
+</html>
